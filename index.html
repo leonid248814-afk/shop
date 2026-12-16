@@ -35,7 +35,7 @@ header{background:rgba(255,255,255,.85);backdrop-filter:blur(16px) saturate(1.4)
 .cartbtn b{background:#c6ff3d;color:#0a0b0d}
 nav{gap:6px;padding-top:2px;padding-bottom:10px}
 nav button{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.06em;border:1px solid transparent;border-radius:999px;padding:7px 14px;color:var(--muted)}
-nav button[aria-pressed="true"]{border-color:var(--line);background:#f1f2f4;color:var(--ink)}
+nav button[aria-pressed="true"]{border-color:#9be000;background:#d9f99d;color:var(--ink)}
 nav button.sale{color:#4f7d00!important}
 .bn{border-radius:24px;border:1px solid var(--line)}
 .bn.big{background:radial-gradient(500px 300px at 85% 0,rgba(154,163,171,.35),transparent 70%),#0f1115}
@@ -47,13 +47,14 @@ nav button.sale{color:#4f7d00!important}
 .brand[aria-pressed="true"]{background:#0a0b0d;color:#fff}
 .chip{border-radius:999px;background:#fff;color:#3f454c}
 .chip[aria-pressed="true"]{background:#0a0b0d;color:#fff;border-color:#0a0b0d}
-.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:10px;transition:transform .2s,border-color .2s}
-.card:hover{transform:translateY(-3px);border-color:#c4c8cd}
+.card{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#b4ee3c,#a3a9b0 32%,#a3a9b0 68%,#b4ee3c) border-box;border:1.5px solid transparent;border-radius:22px;padding:10px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#9be000,#6f767e 32%,#6f767e 68%,#9be000) border-box}
 .pic,.pic .alt{border-radius:14px;background:radial-gradient(circle at 50% 35%,#f4f5f6,#dfe1e4)!important}
 .card>*:not(.pic){margin-left:4px;margin-right:4px}
 .brandname{font-family:var(--mono);font-weight:500}
 .add{border-radius:999px;background:#0a0b0d;color:#fff;text-transform:none;font-weight:600;letter-spacing:0;padding:11px}
 .add:hover{background:#c6ff3d;color:#0a0b0d}
+.add.added,.add.added:hover{background:#c6ff3d;color:#0a0b0d}
 .more{border-radius:999px;border-color:var(--line);color:var(--ink);text-transform:none}
 .sz{border-radius:8px}
 .revs{background:transparent}
@@ -64,6 +65,16 @@ nav button.sale{color:#4f7d00!important}
 /* hero with MacBook */
 .hero{max-width:1200px;margin:0 auto;padding:44px 16px 24px;display:grid;grid-template-columns:1fr 1.15fr;gap:36px;align-items:center}
 .hero .tag{display:inline-flex;gap:8px;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:#f6f7f8;color:#3f454c}
+.hero .tag{font-weight:600}
+/* Банер «Моделей у наявності»: кофта, штани і кросівок у ряд, під ними кількість моделей */
+.bn.big.trio{min-height:300px;background:none!important;color:var(--ink);border:0;border-radius:0;padding:4px 0 0}
+.bn.big.trio small{opacity:1;color:var(--muted)}
+.bn.big.trio span.go{border-color:var(--ink)}
+.bn.big.trio:hover .trioart svg{transform:translateY(-3px)}
+.bn .trioart svg{transition:transform .2s}
+.bn .trioart{flex:1;display:flex;align-items:flex-end;gap:clamp(10px,2.5vw,28px);margin-bottom:14px}
+.bn .trioart svg{height:clamp(80px,16vw,170px);width:auto;display:block}
+nav button[aria-pressed="true"]{border-color:#9be000!important;border-bottom-color:#9be000!important}
 .hero .tag i{width:7px;height:7px;border-radius:50%;background:#c6ff3d;box-shadow:0 0 10px #c6ff3d}
 .hero h1{font-size:clamp(38px,5.4vw,68px);line-height:1.02;margin:18px 0 16px}
 .hero h1 em{font-style:normal;color:#6a7179}
@@ -120,13 +131,16 @@ nav button{background:none;border:0;border-bottom:3px solid transparent;padding:
 nav button[aria-pressed="true"]{border-bottom-color:var(--ink)}
 nav button.sale{color:var(--accent)}
 @media(max-width:560px){.bar{flex-wrap:wrap}.search{order:3;max-width:none;flex-basis:100%;margin:0}.cartbtn{margin-left:auto}}
+.cartbtn .cartico{position:relative;display:inline-grid;place-items:center;width:30px;height:30px}
+.cartbtn .cartico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cartbtn .cartico circle{fill:currentColor;stroke:none}
+.cartbtn .cartico b{position:absolute;top:-7px;right:-9px;min-width:19px;height:19px;font-size:11px;line-height:1;padding:0 5px;border-radius:10px;border:2px solid var(--bg);background:#c6ff3d;color:#0a0b0d}
 </style>
-<div class="strip">Безкоштовна доставка від 2 000 грн · Новою поштою, Укрпоштою та в поштомат · Демонстраційний магазин</div>
 <header>
   <div class="bar">
     <a class="logo" href="#top" aria-label="РухАй"><svg viewBox="10 -1595 5686 2116" role="img" aria-hidden="true"><path fill="currentColor" d="M112 418H364V-159H367C433 -39 544 21 682 21C958 21 1139 -200 1139 -529C1139 -854 955 -1077 683 -1077C546 -1077 429 -1021 363 -909H360V-1056H112ZM623 -190C458 -190 350 -323 350 -529C350 -734 458 -868 623 -868C779 -868 884 -747 884 -529C884 -310 779 -190 623 -190ZM1240.84 418H1405.84C1558.84 418 1662.84 339 1725.84 174L2197.84 -1056H1933.84L1740.84 -506C1713.84 -428 1688.84 -350 1664.84 -272C1640.84 -350 1614.84 -428 1588.84 -506L1394.84 -1056H1127.84L1534.84 -6L1495.84 96C1465.84 179 1433.84 213 1365.84 213H1240.84ZM2141.68 0H2422.68L2550.68 -188C2590.68 -250 2627.68 -309 2664.68 -367C2701.68 -309 2737.68 -250 2776.68 -188L2902.68 0H3184.68L2806.68 -543L3167.68 -1056H2890.68L2778.68 -888C2739.68 -826 2703.68 -768 2667.68 -709C2631.68 -768 2595.68 -826 2557.68 -888L2447.68 -1056H2166.68L2524.68 -538ZM3544.52 17C3716.52 17 3805.52 -55 3855.52 -149H3859.52V0H4107.52V-720C4107.52 -940 3944.52 -1077 3669.52 -1077C3393.52 -1077 3221.52 -938 3209.52 -728H3452.52C3459.52 -817 3541.52 -881 3664.52 -881C3785.52 -881 3857.52 -817 3857.52 -727V-719C3857.52 -647 3790.52 -644 3594.52 -622C3376.52 -599 3179.52 -540 3179.52 -300C3179.52 -89 3334.52 17 3544.52 17ZM3606.52 -170C3496.52 -170 3425.52 -219 3425.52 -302C3425.52 -398 3517.52 -437 3625.52 -453C3729.52 -469 3827.52 -485 3858.52 -505V-391C3858.52 -268 3771.52 -170 3606.52 -170ZM5209.36 0V-1056H4980.36L4490.36 -371H4488.36V-1056H4238.36V0H4463.36L4957.36 -687H4959.36V0ZM4723.36 -1194C4906.36 -1194 5047.36 -1325 5047.36 -1493H4885.36C4885.36 -1404 4818.36 -1342 4723.36 -1342C4628.36 -1342 4561.36 -1404 4561.36 -1493H4400.36C4400.36 -1325 4540.36 -1194 4723.36 -1194Z"/><circle class="dot" cx="5440" cy="-154" r="154"/></svg></a>
-    <input class="field search" id="q" type="search" placeholder="Пошук за назвою або артикулом: Samba, Pegasus, 604133-050…" aria-label="Пошук по каталогу">
-    <button class="cartbtn" id="openCart" type="button" aria-label="Відкрити кошик"><span id="cartSum">0 грн.</span> <b id="cartCount">0</b></button>
+    <input class="field search" id="q" type="search" placeholder="Пошук" aria-label="Пошук по каталогу">
+    <button class="cartbtn" id="openCart" type="button" aria-label="Відкрити кошик"><span class="cartico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.1 10.2a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2L20.5 8H6.1"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><b id="cartCount">0</b></span><span id="cartSum">0 грн.</span></button>
   </div>
   <nav id="nav" aria-label="Розділи"></nav>
 </header>
@@ -152,8 +166,7 @@ nav button.sale{color:var(--accent)}
 <section class="hero" aria-label="РухАй">
   <div><span class="tag"><i></i>Нова колекція 2026</span>
   <h1>Спорт, який<br><em>рухає вперед.</em></h1>
-  <p>Nike, Adidas, Puma та The North Face в одному місці. Одяг, взуття й аксесуари, <span id="heroCount">14 592</span> моделей у наявності для всієї родини.</p>
-  <div class="cta"><a class="p" href="#catalog">Дивитись каталог</a><a class="s" href="#top">Ціни за прайсом постачальника</a></div></div>
+  <div class="cta"><a class="p" href="#catalog">Дивитись каталог</a></div></div>
   <div class="mac" aria-hidden="true"><div class="lid"><div class="scr">
     <div class="mbar"><b></b><b>РухАй</b><span>Файл</span><span>Каталог</span><span>Вікно</span><span>21:30</span></div>
     <div class="win"><div class="wtop"><i></i><i></i><i></i><span>ruhai.shop / bestsellers</span></div><div class="wgrid" id="macgrid"></div></div>
@@ -161,7 +174,7 @@ nav button.sale{color:var(--accent)}
   </div></div><div class="base"></div></div>
 </section>
 <section class="banners" id="top" aria-label="Акції">
-  <button class="bn big" type="button" data-banner="all"><span class="ghost">+</span><small>Моделей у наявності</small><h2 id="bnCount">14 592</h2><span class="go">Дивитися каталог</span></button>
+  <button class="bn big trio" type="button" data-banner="all"><span class="trioart"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M35 12C38 6 62 6 65 12L80 20L96 52L84 58L76 42V92H24V42L16 58L4 52L20 20Z" fill="#161616"/><path d="M41 13C43 24 57 24 59 13" fill="none" stroke="#5a6068" stroke-width="3" stroke-linecap="round"/><path d="M46 22V34M54 22V34" stroke="#c6ff3d" stroke-width="3" stroke-linecap="round"/><path d="M34 66H66V80H34Z" fill="none" stroke="#5a6068" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 86H76" stroke="#5a6068" stroke-width="2.5"/></svg><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M27 6H73L79 94H58L50 36L42 94H21Z" fill="#161616"/><path d="M27 15H73" stroke="#5a6068" stroke-width="2.5"/><path d="M48 9V15M52 9V15" stroke="#c6ff3d" stroke-width="2.5" stroke-linecap="round"/><path d="M27.6 22L22.5 88M72.4 22L77.5 88" stroke="#c6ff3d" stroke-width="3" stroke-linecap="round"/></svg><svg viewBox="0 0 140 80" aria-hidden="true"><g transform="scale(140 80)"><path d="M0.02,0.86 C0,0.6 0.02,0.3 0.06,0.12 C0.08,0.04 0.16,0.02 0.22,0.06 C0.28,0.12 0.32,0.2 0.38,0.18 C0.42,0.16 0.44,0.06 0.5,0.06 C0.54,0.06 0.55,0.12 0.56,0.18 C0.66,0.3 0.8,0.38 0.9,0.46 C0.97,0.5 1,0.6 0.99,0.7 C0.985,0.8 0.96,0.86 0.92,0.88 L0.91,0.97 C0.9,0.99 0.88,1 0.86,1 L0.08,1 C0.03,1 0.01,0.95 0.02,0.86 Z" fill="#161616"/><path d="M0.025,0.88 L0.915,0.88 L0.91,0.97 C0.9,0.99 0.88,1 0.86,1 L0.08,1 C0.04,1 0.02,0.95 0.025,0.88 Z" fill="#c6ff3d"/></g><path d="M64 22L70 28M72 27L78 33M80 32L86 38" stroke="#5a6068" stroke-width="2.5" stroke-linecap="round"/></svg></span><small>Моделей у наявності</small><h2 id="bnCount">14 592</h2><span class="go">Дивитися каталог</span></button>
   <button class="bn red" type="button" data-banner="shoes"><small>Взуття</small><h2>Кросівки</h2><span class="go">Обрати пару</span></button>
   <button class="bn grey" type="button" data-banner="kids"><small>Для маленьких чемпіонів</small><h2>Дитяче</h2><span class="go">Перейти</span></button>
 </section>
@@ -198,11 +211,12 @@ nav button.sale{color:var(--accent)}
 .sizes{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .sz{min-width:34px;height:30px;border:1px solid var(--line);background:var(--surface);font-size:12px;padding:0 6px}
 .sz[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.need .sz{border-color:var(--accent)}
-.hint{color:var(--accent);font-size:12px;min-height:16px}
+.need .sz{border-color:#d32f2f}
+.hint{color:#d32f2f;font-weight:600;font-size:12px;min-height:16px}
 .add{margin-top:auto;background:var(--ink);color:var(--bg);border:0;padding:11px;font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.04em}
 .add:active{transform:scale(.98)}
 .empty{grid-column:1/-1;padding:48px 0;text-align:center;color:var(--muted)}
+.lazy{height:1px;margin-bottom:40px}
 .more{display:block;margin:0 auto 40px;border:1px solid var(--ink);background:none;padding:13px 36px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
 .more[hidden]{display:none}
 .pic{cursor:pointer}
@@ -230,10 +244,28 @@ nav button.sale{color:var(--accent)}
 .th[aria-current="true"]{border-color:var(--ink)}
 .pinfo{padding:20px 20px 20px 4px;display:grid;gap:10px;align-content:start}
 @media(max-width:720px){.pinfo{padding:4px 16px 20px}}
-.pinfo h2{font-size:22px;text-transform:uppercase;letter-spacing:-.02em;padding-right:36px}
+.pinfo h2{font-size:22px;text-transform:uppercase;letter-spacing:-.02em;padding-right:48px}
 .pinfo .meta{color:var(--muted);font-size:13px}
 .pinfo .prices .price{font-size:24px}
-.pclose{position:absolute;top:6px;right:6px;z-index:3}
+select#sort{font-weight:600}
+/* Фільтри: темніша і трохи товща рамка */
+.chip,.brand,select#sort{border:1.5px solid #a3a9b0}
+.chip:hover,.brand:hover{border-color:#6f767e}
+.chip[aria-pressed="true"],.brand[aria-pressed="true"]{border-color:#0a0b0d}
+/* Яскраво-зелена рамка розкритого списку сортування (Chrome/Edge 135+; інші браузери показують звичайний список) */
+@supports (appearance:base-select){
+select#sort,select#sort::picker(select){appearance:base-select}
+select#sort{display:inline-flex;align-items:center;gap:10px;cursor:pointer}
+select#sort::picker(select){position-area:bottom;justify-self:anchor-center;position-try-fallbacks:flip-block;border:2px solid #9be000;border-radius:14px;padding:6px;margin-top:6px;background:#fff;box-shadow:0 12px 30px rgba(0,0,0,.12)}
+select#sort option{padding:9px 12px;border-radius:9px;font-weight:600}
+select#sort option:hover,select#sort option:focus-visible{background:#f1fbe0;outline:none}
+select#sort option:checked{background:#e6f8c4}
+select#sort option::checkmark{color:#4f7d00}
+}
+input.field.search{padding-left:44px;background:#f6f7f8 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%235f666e%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2210.5%22%20cy%3D%2210.5%22%20r%3D%226.5%22%2F%3E%3Cpath%20d%3D%22M15.5%2015.5L20%2020%22%2F%3E%3C%2Fsvg%3E") no-repeat 16px center/18px 18px}
+.x.pclose{position:absolute;top:12px;right:12px;z-index:3;width:40px;height:40px;padding:0;display:grid;place-items:center;border-radius:50%;background:var(--surface);border:1px solid var(--line);color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.08);transition:background .15s}
+.x.pclose:hover{background:var(--soft)}
+.x.pclose svg{width:18px;height:18px;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;fill:none}
 .pnote{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:10px}
 </style>
 <main class="wrap" id="catalog">
@@ -248,7 +280,7 @@ nav button.sale{color:var(--accent)}
   </div>
   <div class="chiprow subs" id="subs" role="group" aria-label="Підкатегорії"></div>
   <div class="grid" id="grid"></div>
-  <button class="more" id="more" type="button" hidden>Показати ще</button>
+  <div class="lazy" id="more" aria-hidden="true" hidden></div>
 </main>
 
 <style>
@@ -260,6 +292,9 @@ nav button.sale{color:var(--accent)}
 .perk{border-left:3px solid var(--ink);padding-left:12px}
 .perk b{display:block;font-family:var(--display);text-transform:uppercase;font-size:14px}
 .perk span{color:var(--muted);font-size:14px}
+.perks .perk{border-left-width:5px}
+.perks .perk b{font-weight:700}
+.perks .perk span{font-weight:500}
 footer{background:#161616;color:#d7d7d7}
 .fcols{max-width:1200px;margin:0 auto;padding:36px 16px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
 .fcols h3{color:#fff;font-size:14px;text-transform:uppercase;margin-bottom:10px}
@@ -268,25 +303,13 @@ footer{background:#161616;color:#d7d7d7}
 </style>
 <section class="perks" id="delivery">
   <div class="perk"><b>Доставка 3–7 днів</b><span>Нова пошта, Укрпошта, поштомат</span></div>
-  <div class="perk"><b>Безкоштовно від 2 000 грн</b><span>Інакше від 80 грн</span></div>
   <div class="perk"><b>Обмін 14 днів</b><span>Якщо розмір не підійшов</span></div>
-  <div class="perk"><b>Промокод RUKH10</b><span>−10% на перше замовлення</span></div>
-</section>
-<section class="revs">
-  <div class="wrap"><div class="sechead"><h2>Відгуки</h2><p>Приклади, відгуки вигадані для демо</p></div></div>
-  <div class="revgrid">
-    <div class="rev"><b>Олена</b><small>12 грудня</small><p>Взяла худі і легінси, розмір підійшов ідеально. Приїхало за два дні.</p></div>
-    <div class="rev"><b>Андрій</b><small>5 грудня</small><p>Кросівки зручні з першого дня. Обміняв розмір без проблем.</p></div>
-    <div class="rev"><b>Ірина</b><small>28 листопада</small><p>Замовила дитині костюм, сидить добре, тканина приємна. Беру ще.</p></div>
-  </div>
 </section>
 <footer>
   <div class="fcols">
     <div><h3>Допомога</h3><p>Таблиця розмірів</p><p>Оплата і доставка</p><p>Обмін і повернення</p></div>
-    <div><h3>Співпраця</h3><p>Опт</p><p>Дропшипінг</p></div>
     <div><h3>Контакти</h3><p>Щодня 9:00–20:00</p><p>Telegram, Viber, Instagram</p></div>
   </div>
-  <div class="copy">© 2026 Рух. Демонстраційний магазин. Назви брендів і моделей належать їхнім власникам, магазин з ними не пов’язаний. Ціни: рекомендовані роздрібні (РРП) за прайсом постачальника від 13.12.2026, фото постачальника, де їх немає, схематичні малюнки, замовлення нікуди не надсилаються.</div>
 </footer>
 
 <style>
@@ -376,7 +399,7 @@ label{display:grid;gap:6px;font-weight:700;font-size:14px}
 
 <dialog id="pdlg" aria-label="Товар">
   <div class="pd">
-    <button class="x pclose" id="pclose" type="button" aria-label="Закрити">×</button>
+    <button class="x pclose" id="pclose" type="button" aria-label="Закрити"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="gal">
       <div class="gmain" id="gmain"></div>
       <div class="thumbs" id="thumbs" role="group" aria-label="Ракурси"></div>
@@ -395,18 +418,25 @@ var GL={m:'чоловічі',w:'жіночі',k:'дитячі',mw:'унісек�
 var P=[],SKU={};
 function load(rows){
   var ORD=['XXS','XS','S','M','L','XL','XXL','XXXL'],num=function(z){var m=/^\d+(?:[.,]\d+)?/.exec(z);if(!m)return 1e6+(ORD.indexOf(z)+1||99);var v=parseFloat(m[0].replace(',','.'));var fr=/ (\d)\/3/.exec(z);return v+(fr?fr[1]/3:0)};
-  P=rows.map(function(f,i){var sz=String(f[9]||'ONE').split('~').filter(function(z){var v=num(z);return f[3]==='shoes'&&v>45&&v<1e6?false:true}).sort(function(a,b){return num(a)-num(b)});if(!sz.length)return null;return {id:i+1,sku:f[0],b:f[1],g:f[2],c:f[3],sub:f[4],n:f[5],p:+f[6],o:0,t:f[7],col:CO[f[8]]||'#2b2b2b',s:sz,one:sz.length===1&&sz[0]==='ONE',tag:'',pop:+f[10]||0,cn:f[11]||'',comp:f[12]||'',days:f[13]||'',ph:f[14]==null?-1:+f[14]}}).filter(Boolean);
-  SKU={};P.forEach(function(p){SKU[p.sku]=p});
+  P=rows.map(function(f,i){var sz=String(f[9]||'ONE').split('~').filter(function(z){var v=num(z);return f[3]==='shoes'&&v>45&&v<1e6?false:true}).sort(function(a,b){return num(a)-num(b)});if(!sz.length)return null;return {id:i+1,sku:f[0],b:f[1],g:f[2],c:f[3],sub:f[4],n:f[5],p:f[3]==='shoes'?Math.max(SHOEMIN,markup(+f[6])):markup(+f[6]),o:0,t:f[7],col:CO[f[8]]||'#2b2b2b',s:sz,one:sz.length===1&&sz[0]==='ONE',tag:'',pop:+f[10]||0,cn:f[11]||'',comp:f[12]||'',days:f[13]||'',ph:f[14]==null?-1:+f[14]}}).filter(Boolean);
+  /* id = позиція в P після відсіву товарів без розмірів, щоб byId(id) повертав саме цей товар */
+  SKU={};P.forEach(function(p,i){p.id=i+1;SKU[p.sku]=p});
 }
+/* Наценка +20%: округлення вгору до ціни на 99 грн без копійок (1352 → 1622.40 → 1699). */
+/* Мінімальна ціна взуття (будь-якого, і шльопанців теж). */
+var SHOEMIN=2999;
+function markup(v){return Math.ceil((v*120/100+1)/100)*100-1}
 function bySku(k){return SKU[k.slice(0,k.lastIndexOf('|'))]}
 /* Фото постачальника: img/sNNN.jpg, аркуші 10×10 по 240 px; p.ph — номер фото (аркуш = ph/100, клітинка = ph%100), -1 — фото немає. */
-function photo(p){var c=p.ph%100;return '<div class="ph" role="img" aria-label="'+p.n+'" style="background-image:url(img/s'+('00'+Math.floor(p.ph/100)).slice(-3)+'.jpg);background-position:'+((c%10)/9*100)+'% '+(Math.floor(c/10)/9*100)+'%"></div>'}
+/* Заглушка під фото: якщо аркуша img/sNNN.jpg немає, верхній шар не завантажиться і видно NOPH. */
+var NOPH='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20100%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23c4c8cd%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Crect%20x%3D%2230%22%20y%3D%2214%22%20width%3D%2260%22%20height%3D%2246%22%20rx%3D%227%22%2F%3E%3Cpath%20d%3D%22M34%2054l17-17%2012%2012%208-8%2015%2013%22%2F%3E%3Ccircle%20cx%3D%2275%22%20cy%3D%2228%22%20r%3D%225%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%2260%22%20y%3D%2284%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2211%22%20fill%3D%22%239aa0a6%22%3E%D0%9D%D0%B5%D0%BC%D0%B0%D1%94%20%D1%84%D0%BE%D1%82%D0%BE%3C%2Ftext%3E%3C%2Fsvg%3E';
+function photo(p){if(p.ph<0)return '<div class="ph" role="img" aria-label="'+p.n+'" style="background-image:url('+NOPH+');background-position:center;background-size:50% auto"></div>';var c=p.ph%100;return '<div class="ph" role="img" aria-label="'+p.n+'" style="background-image:url(img/s'+('00'+Math.floor(p.ph/100)).slice(-3)+'.jpg),url('+NOPH+');background-position:'+((c%10)/9*100)+'% '+(Math.floor(c/10)/9*100)+'%,center;background-size:1000% 1000%,50% auto"></div>'}
 var NAV=[['all','Усе'],['m','Чоловіки'],['w','Жінки'],['k','Дитяче']];
 var CATS=[['all','Усе'],['cloth','Одяг'],['shoes','Взуття'],['acc','Аксесуари']];
 var FREE=2000,SHIP=80,PROMO={RUKH10:.10},PAGE=24;
 var S={sec:'all',cat:'all',sub:'',brand:'',q:'',sort:'pop',limit:PAGE,cart:{},promo:null,sel:{}};
 var $=function(i){return document.getElementById(i)};
-var money=function(n){return Math.round(n).toLocaleString('uk-UA').replace(/[  ]/g,' ')+' грн.'};
+var money=function(n){var k=Math.round(n*100),d=k%100?2:0;return (k/100).toLocaleString('uk-UA',{minimumFractionDigits:d,maximumFractionDigits:d}).replace(/[  ]/g,' ')+' грн.'};
 try{var sv=JSON.parse(localStorage.getItem('rukh-cart3')||'{}');if(sv&&typeof sv==='object')S.cart=sv;var pr=localStorage.getItem('rukh-promo');if(pr&&PROMO[pr])S.promo=pr}catch(e){}
 function persist(){try{localStorage.setItem('rukh-cart3',JSON.stringify(S.cart));if(S.promo)localStorage.setItem('rukh-promo',S.promo);else localStorage.removeItem('rukh-promo')}catch(e){}}
 function byId(i){return P[i-1]}
@@ -533,15 +563,14 @@ function renderGrid(){
   var shown=l.slice(0,S.limit);
   $('grid').innerHTML=shown.length?shown.map(function(p){
     var d=disc(p),vs=views(p);
-    return '<article class="card" data-id="'+p.id+'"><div class="pic">'+(d?'<span class="badge">−'+d+'%</span>':(p.tag==='new'?'<span class="badge new">Новинка</span>':''))+(p.ph>=0?photo(p):vs[0][1]+'<div class="alt">'+vs[1][1]+'</div>')+'</div><div class="info"><span class="brandname">'+BRAND[p.b]+'</span><h3>'+p.n+'</h3><div class="sub">'+p.sub+' · '+GL[p.g.length>1&&p.g!=='mw'?'mw':p.g]+'</div><div class="prices"><span class="price'+(d?' sale':'')+'">'+money(p.p)+'</span>'+(d?'<span class="old">'+money(p.o)+'</span>':'')+'</div>'+
+    return '<article class="card" data-id="'+p.id+'"><div class="pic">'+(d?'<span class="badge">−'+d+'%</span>':(p.tag==='new'?'<span class="badge new">Новинка</span>':''))+photo(p)+'</div><div class="info"><span class="brandname">'+BRAND[p.b]+'</span><h3>'+p.n+'</h3><div class="sub">'+p.sub+' · '+GL[p.g.length>1&&p.g!=='mw'?'mw':p.g]+'</div><div class="prices"><span class="price'+(d?' sale':'')+'">'+money(p.p)+'</span>'+(d?'<span class="old">'+money(p.o)+'</span>':'')+'</div>'+
       (p.one?'':'<div class="sizes" role="group" aria-label="Розмір">'+p.s.map(function(z){return '<button type="button" class="sz" data-size="'+z+'" data-pid="'+p.id+'" aria-pressed="'+(S.sel[p.id]===z)+'">'+z+'</button>'}).join('')+'</div>')+
       '<div class="hint" aria-live="polite"></div><button class="add" type="button" data-add="'+p.id+'">До кошика</button></div></article>';
   }).join(''):'<div class="empty">Нічого не знайдено. Змініть запит або фільтри.</div>';
   $('more').hidden=l.length<=S.limit;
-  $('more').textContent='Показати ще ('+Math.min(PAGE,l.length-S.limit)+' з '+(l.length-S.limit)+')';
 }
 
-function renderMac(){var g=document.getElementById('macgrid');if(!g)return;var ids=[];P.slice().sort(function(a,b){return b.pop-a.pop}).forEach(function(p){if(ids.length<3&&p.ph>=0&&p.c==='shoes'&&ids.every(function(q){return q.b!==p.b}))ids.push(p)});while(ids.length<3&&P.length)ids.push(P[ids.length*7]||P[0]);g.innerHTML=ids.map(function(p){return '<div class="wc">'+(p.ph>=0?'<div class="macph">'+photo(p)+'</div>':art(p))+'<em><span>'+BRAND[p.b]+'</span><span>'+p.p.toLocaleString('uk-UA')+' грн</span></em></div>'}).join('')}
+function renderMac(){var g=document.getElementById('macgrid');if(!g)return;var ids=[];P.slice().sort(function(a,b){return b.pop-a.pop}).forEach(function(p){if(ids.length<3&&p.ph>=0&&p.c==='shoes'&&ids.every(function(q){return q.b!==p.b}))ids.push(p)});while(ids.length<3&&P.length)ids.push(P[ids.length*7]||P[0]);g.innerHTML=ids.map(function(p){return '<div class="wc">'+(p.ph>=0?'<div class="macph">'+photo(p)+'</div>':art(p))+'<em><span>'+BRAND[p.b]+'</span><span>'+money(p.p)+'</span></em></div>'}).join('')}
 function refresh(){S.limit=PAGE;renderNav();renderChips();renderSubs();renderBrands();renderGrid()}
 function totals(){
   var sub=0,n=0;
@@ -555,7 +584,7 @@ function renderCart(){
   var keys=Object.keys(S.cart).filter(function(k){return bySku(k)});
   $('items').innerHTML=keys.length?keys.map(function(k){
     var a=[0,k.slice(k.lastIndexOf('|')+1)],p=bySku(k),q=S.cart[k];
-    return '<li class="item"><div class="thumb">'+(p.ph>=0?photo(p):art(p))+'</div><div><h4>'+p.n+'</h4><small>'+BRAND[p.b]+(a[1]!=='ONE'?' · розмір '+a[1]:'')+'</small><div class="qty"><button type="button" data-dec="'+k+'" aria-label="Менше">−</button><span>'+q+'</span><button type="button" data-inc="'+k+'" aria-label="Більше">+</button></div><button class="rm" type="button" data-rm="'+k+'">Видалити</button></div><div class="line">'+money(p.p*q)+'</div></li>';
+    return '<li class="item"><div class="thumb">'+photo(p)+'</div><div><h4>'+p.n+'</h4><small>'+BRAND[p.b]+(a[1]!=='ONE'?' · розмір '+a[1]:'')+'</small><div class="qty"><button type="button" data-dec="'+k+'" aria-label="Менше">−</button><span>'+q+'</span><button type="button" data-inc="'+k+'" aria-label="Більше">+</button></div><button class="rm" type="button" data-rm="'+k+'">Видалити</button></div><div class="line">'+money(p.p*q)+'</div></li>';
   }).join(''):'<li class="emptycart">Кошик порожній. Оберіть товари в каталозі.</li>';
   var left=FREE-t.after;
   $('ship').innerHTML=t.n===0?'Безкоштовна доставка від '+money(FREE):(left>0?'До безкоштовної доставки залишилось <b>'+money(left)+'</b>':'<b>Доставка безкоштовна</b>')+'<div class="meter"><i style="width:'+Math.min(100,t.after/FREE*100)+'%"></i></div>';
@@ -575,7 +604,10 @@ $('nav').addEventListener('click',function(e){var b=e.target.closest('[data-sec]
 $('chips').addEventListener('click',function(e){var b=e.target.closest('[data-cat]');if(!b)return;S.cat=b.dataset.cat;S.sub='';refresh()});
 $('subs').addEventListener('click',function(e){var b=e.target.closest('[data-sub]');if(!b)return;S.sub=b.dataset.sub;refresh()});
 $('brands').addEventListener('click',function(e){var b=e.target.closest('[data-brand]');if(!b)return;S.brand=S.brand===b.dataset.brand?'':b.dataset.brand;refresh()});
-$('more').addEventListener('click',function(){S.limit+=PAGE;renderGrid()});
+/* Lazy load: коли маркер під сіткою наближається до екрана, домальовуємо ще PAGE товарів. */
+function loadMore(){var m=$('more');if(m.hidden)return;var r=m.getBoundingClientRect();if(r.top<innerHeight+800){S.limit+=PAGE;renderGrid();requestAnimationFrame(loadMore)}}
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){if(es[0].isIntersecting)loadMore()},{rootMargin:'0px 0px 800px 0px'}).observe($('more'));
+addEventListener('scroll',function(){loadMore()},{passive:true});
 document.querySelector('.banners').addEventListener('click',function(e){
   var b=e.target.closest('[data-banner]');if(!b)return;var v=b.dataset.banner;
   S.cat='all';S.sub='';S.brand='';S.q='';$('q').value='';
@@ -584,15 +616,19 @@ document.querySelector('.banners').addEventListener('click',function(e){
 });
 $('q').addEventListener('input',function(e){S.q=e.target.value;refresh()});
 $('sort').addEventListener('change',function(e){S.sort=e.target.value;S.limit=PAGE;renderGrid()});
+/* Скинути картку: підказку «Оберіть розмір», червоні рамки і вибраний розмір. */
+function resetCard(c){var z=c.querySelector('.sizes'),h=c.querySelector('.hint');if(z)z.classList.remove('need');if(h)h.textContent='';c.querySelectorAll('.sz').forEach(function(x){x.setAttribute('aria-pressed','false')});delete S.sel[+c.dataset.id]}
+/* Скинути всі картки, крім keep (перехід до іншого товару). */
+function resetOthers(keep){document.querySelectorAll('#grid .card').forEach(function(c){if(c!==keep)resetCard(c)})}
 $('grid').addEventListener('click',function(e){
-  var op=e.target.closest('.pic,.info h3');if(op){openProduct(+op.closest('.card').dataset.id);return}
+  var op=e.target.closest('.pic,.info h3');var cur=e.target.closest('.card');resetOthers(cur);if(op&&cur){var hz=cur.querySelector('.sizes'),hh=cur.querySelector('.hint');if(hz)hz.classList.remove('need');if(hh)hh.textContent=''}if(op){openProduct(+op.closest('.card').dataset.id);return}
   var z=e.target.closest('[data-size]');
   if(z){var id=+z.dataset.pid;S.sel[id]=z.dataset.size;var card=z.closest('.card');card.querySelectorAll('.sz').forEach(function(x){x.setAttribute('aria-pressed',x===z)});card.querySelector('.sizes').classList.remove('need');card.querySelector('.hint').textContent='';return}
   var a=e.target.closest('[data-add]');if(!a)return;
   var pid=+a.dataset.add,p=byId(pid),card=a.closest('.card'),size=p.one?'ONE':S.sel[pid];
   if(!size){card.querySelector('.sizes').classList.add('need');card.querySelector('.hint').textContent='Оберіть розмір';return}
-  chg(p.sku+'|'+size,1);
-  a.textContent='Додано ✓';setTimeout(function(){a.textContent='До кошика'},900);
+  chg(p.sku+'|'+size,1);resetCard(card);
+  a.textContent='Додано ✓';a.classList.add('added');setTimeout(function(){a.textContent='До кошика';a.classList.remove('added')},900);
 });
 $('items').addEventListener('click',function(e){
   var t=e.target;
@@ -637,8 +673,8 @@ var pdlg=$('pdlg'),G={p:null,items:[],i:0,real:0};
 function sku(p){return String(p.sku).replace(/[^\w.-]+/g,'_')}
 function gRender(){
   var it=G.items[G.i],n=G.items.length;
-  $('gmain').innerHTML=it.html+'<span class="glabel">'+it.label+' · '+(G.i+1)+'/'+n+'</span><button class="gnav prev" type="button" data-g="-1" aria-label="Попередній ракурс">‹</button><button class="gnav next" type="button" data-g="1" aria-label="Наступний ракурс">›</button>';
-  $('thumbs').innerHTML=G.items.map(function(x,k){return '<button type="button" class="th" data-gi="'+k+'" aria-label="'+x.label+'" aria-current="'+(k===G.i)+'">'+x.thumb+'</button>'}).join('');
+  $('gmain').innerHTML=it.html+(n>1?'<span class="glabel">'+it.label+' · '+(G.i+1)+'/'+n+'</span><button class="gnav prev" type="button" data-g="-1" aria-label="Попередній ракурс">‹</button><button class="gnav next" type="button" data-g="1" aria-label="Наступний ракурс">›</button>':'');
+  $('thumbs').innerHTML=n<2?'':G.items.map(function(x,k){return '<button type="button" class="th" data-gi="'+k+'" aria-label="'+x.label+'" aria-current="'+(k===G.i)+'">'+x.thumb+'</button>'}).join('');
 }
 function pRenderInfo(){
   var p=G.p,dd=disc(p);
@@ -646,12 +682,12 @@ function pRenderInfo(){
     '<div class="prices"><span class="price'+(dd?' sale':'')+'">'+money(p.p)+'</span>'+(dd?'<span class="old">'+money(p.o)+'</span><span class="badge" style="position:static">−'+dd+'%</span>':'')+'</div>'+
     (p.one?'':'<div class="sizes" id="psizes" role="group" aria-label="Розмір">'+p.s.map(function(z){return '<button type="button" class="sz" data-psize="'+z+'" aria-pressed="'+(S.sel[p.id]===z)+'">'+z+'</button>'}).join('')+'</div>')+
     '<div class="hint" id="phint" aria-live="polite"></div><button class="add" id="padd" type="button">До кошика</button>'+
-    '<div class="pnote">Фото постачальника, інші ракурси схематичні. Ціна рекомендована роздрібна за прайсом постачальника. Розміри EU, показано лише ті, що є в наявності. Обмін 14 днів.</div>';
+    '<div class="pnote">Фото постачальника. Розміри EU, показано лише ті, що є в наявності. Обмін 14 днів.</div>';
 }
 function openProduct(id){
   var p=byId(id);G.p=p;G.i=0;G.real=0;
-  G.items=views(p).map(function(v){return {label:'Схема: '+v[0].toLowerCase(),html:v[1],thumb:v[1]}});
-  if(p.ph>=0){G.items.unshift({label:'Фото',html:photo(p),thumb:photo(p)});G.real=1}
+  G.items=[];
+  G.items.unshift({label:'Фото',html:photo(p),thumb:photo(p)});if(p.ph>=0)G.real=1
   gRender();pRenderInfo();
   for(var n=1;n<=8;n++)(function(n){var im=new Image();im.onload=function(){if(G.p!==p)return;var h='<img src="'+im.src+'" alt="'+p.n+'">';G.items.splice(G.real,0,{label:'Фото '+n,html:h,thumb:h});G.real++;G.i=0;gRender()};im.src='img/'+sku(p)+'-'+n+'.jpg'})(n);
   try{pdlg.showModal()}catch(e){pdlg.setAttribute('open','')}
@@ -667,7 +703,7 @@ pdlg.addEventListener('click',function(e){
   if(t.closest('#padd')){
     var size=G.p.one?'ONE':S.sel[G.p.id];
     if(!size){$('psizes').classList.add('need');$('phint').textContent='Оберіть розмір';return}
-    chg(G.p.sku+'|'+size,1);var b=$('padd');b.textContent='Додано ✓';setTimeout(function(){b.textContent='До кошика'},900);
+    chg(G.p.sku+'|'+size,1);delete S.sel[G.p.id];$('psizes')&&$('psizes').querySelectorAll('.sz').forEach(function(x){x.setAttribute('aria-pressed','false')});var b=$('padd');b.textContent='Додано ✓';b.classList.add('added');setTimeout(function(){b.textContent='До кошика';b.classList.remove('added')},900);
   }
 });
 pdlg.addEventListener('close',function(){renderGrid()});
